@@ -1,21 +1,30 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 
 project(cutefish-sddm-theme)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTORCC ON)
+set(THEME_DIR /usr/share/sddm/themes/cutefish)
 
-install(FILES Main.qml DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES SessionMenu.qml DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES UserView.qml DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES FishUIMenu.qml DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES FishUIMenuItem.qml DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES system-shutdown-symbolic.svg DESTINATION /usr/share/sddm/themes/cutefish)
+install(FILES
+    Main.qml
+    Glass.qml
+    MorphText.qml
+    ContourGlow.qml
+    RectangularShadow.qml
+    I18n.js
+    config.js
+    liquidglass.frag.qsb
+    glasstext.frag.qsb
+    contourglow.frag.qsb
+    theme.conf
+    metadata.desktop
+    screenshot.png
+    DESTINATION ${THEME_DIR})
 
-install(FILES theme.conf DESTINATION /usr/share/sddm/themes/cutefish)
-install(FILES hidpi.conf DESTINATION /etc/sddm.conf.d/)
-install(FILES sddm.conf DESTINATION /etc/)
+install(FILES
+    liquidglass.frag
+    glasstext.frag
+    contourglow.frag
+    DESTINATION ${THEME_DIR}/shaders)
 
-# install(FILES "faces/.face.icon" DESTINATION /usr/share/sddm/faces/)
+install(DIRECTORY fonts DESTINATION ${THEME_DIR})
+install(PROGRAMS cutefish-greeter-sync DESTINATION /usr/local/bin)
